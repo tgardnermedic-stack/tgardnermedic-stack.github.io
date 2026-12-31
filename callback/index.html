@@ -1,1 +1,6 @@
-<!doctype html><title>Tesla sign-in</title><p>Tesla sign-in complete. You can close this page and tell Grok Bot.</p>
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesla sign-in</title>
+<body style="font-family:sans-serif;padding:20px;font-size:18px">
+<p>Tesla sign-in finished. Copy this code and paste it into Grok Bot's secure form (it expires in a few minutes):</p>
+<textarea id="c" readonly style="width:100%;height:120px;font-size:16px"></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('c').value);this.textContent='Copied'" style="font-size:18px;padding:10px 20px">Copy code</button>
+<script>var p=new URLSearchParams(location.search);document.getElementById('c').value=p.get('code')||('Error: '+(p.get('error')||'no code')+' '+(p.get('error_description')||''));</script>
